@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>meMate writing matrix</title>
+<meta name="claude:search" content="A live preview of a small animated dot-matrix loader for the meMate dashboard greeting. A tilted 5x5 grid of dots lights up cell by cell behind a caret in an orange-to-blue gradient, pauses and clears. Shows it beside the greeting text, at a large size, with speed controls and copyable JavaScript.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1520);--soft:light-dark(#f5f8fb,#161e2b);--line:light-dark(#eaecf0,#273244);--ink:light-dark(#344054,#e6ebf2);--mute:light-dark(#667085,#98a2b3);--accent:#158ecc}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+pre{overflow-x:auto}
+header{background:var(--soft);border-bottom:1px solid var(--line);background-image:radial-gradient(48% 72% at 30% 40%,rgba(255,178,88,.18),transparent 64%),radial-gradient(40% 70% at 80% 50%,rgba(26,178,255,.16),transparent 66%)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.top{padding:40px 0 56px}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.05;font-weight:600;margin:0 0 10px;letter-spacing:-.01em}
+.lead{color:var(--mute);margin:0 0 32px;max-width:60ch}
+.stage{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px}
+@media(max-width:760px){.stage{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:24px}
+.greet{display:flex;align-items:flex-end;justify-content:center;gap:16px;min-height:200px;padding-bottom:70px}
+.greet .slot{width:49px;height:49px;display:flex;align-items:flex-end;flex:none}
+.greet h2{font-size:20px;line-height:28px;font-weight:600;margin:0}
+.greet p{font-size:14px;line-height:21px;color:var(--mute);margin:0}
+.big{display:flex;align-items:center;justify-content:center;min-height:200px}
+.big .slot{width:220px;height:220px;display:flex;align-items:center;justify-content:center}
+.cap{font-size:13px;color:var(--mute);margin:12px 0 0;text-align:center}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:20px}
+.bar span{font-size:14px;color:var(--mute);margin-right:4px}
+button{font:500 14px Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer}
+button[aria-pressed=true]{background:#e8f8ff;border-color:#9edfff;color:#106b99}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+main{padding:48px 0 64px}
+h3{font-size:22px;line-height:1.2;font-weight:600;margin:0 0 8px}
+.specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:20px 0 40px}
+.specs div{border-top:2px solid var(--line);padding-top:10px}
+.specs b{display:block;font-weight:600}
+.specs small{color:var(--mute);font-size:14px}
+.sw{display:flex;height:10px;border-radius:5px;overflow:hidden;margin:8px 0 4px;background:linear-gradient(90deg,#ffb258 0%,#ffd6aa 40%,#96d6ff 60%,#1ab2ff 100%)}
+.code{position:relative}
+.code button{position:absolute;top:10px;right:10px}
+pre{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:20px;font-size:13px;line-height:1.55;margin:12px 0 0;max-height:520px}
+.note{color:var(--mute);font-size:14px;margin:8px 0 0}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap top">
+  <h1>Writing matrix for the meMate greeting</h1>
+  <p class="lead">A tilted 5×5 dot matrix that types cell by cell behind a caret, pauses, then clears line by line. It replaces the mascot next to the dashboard greeting.</p>
+  <div class="stage">
+   <div class="card">
+    <div class="greet">
+     <div class="slot" id="small"></div>
+     <div><h2>Good morning, John!</h2><p>Great to see you again! Let's make today count.</p></div>
+    </div>
+    <p class="cap">In place: 44 px tall, 16 px from the text, aligned to the bottom line</p>
+   </div>
+   <div class="card">
+    <div class="big"><div class="slot" id="large"></div></div>
+    <p class="cap">Enlarged to check the motion</p>
+   </div>
+  </div>
+  <div class="bar" role="group" aria-label="Speed">
+   <span>Speed</span>
+   <button id="s1" aria-pressed="true">Normal</button>
+   <button id="s05" aria-pressed="false">Slow</button>
+   <button id="replay">Restart</button>
+  </div>
+ </div>
+</header>
+<main class="wrap">
+ <h3>How it behaves</h3>
+ <div class="specs">
+  <div><b>Typing</b><small>Cells fill in reading order with uneven keystrokes, word gaps and a beat at each line break.</small></div>
+  <div><b>Fresh cells</b><small>Each new dot lands larger and brighter, then settles in about 0.3 s.</small></div>
+  <div><b>Caret</b><small>Solid while typing, blinks during the 1.4 s pause, then the page clears row by row.</small></div>
+  <div><b>Colours</b><div class="sw"></div><small>AI/Progress fill: #FFB258, #FFD6AA, #96D6FF, #1AB2FF, diagonally from the first cell to the last.</small></div>
+  <div><b>Tilt</b><small>Parent perspective 2.5 × size, canvas rotateY(24deg) rotateX(26deg).</small></div>
+  <div><b>Reduced motion</b><small>Shows a half-typed page with no animation.</small></div>
+ </div>
+ <h3>Code</h3>
+ <p class="note">Plain JavaScript, no dependencies. Call <code>mountWritingMatrix(element, { size: 49 })</code>; it returns a function that stops it.</p>
+ <div class="code"><button id="copy">Copy</button><pre id="src"></pre></div>
+</main>
+<script>
+// meMate Writing Matrix: a small dot matrix that "types" cell by cell behind a caret,
+// pauses, then clears line by line. Colours: meMate AI gradient (AI/Progress fill): #FFB258 -> #FFD6AA -> #96D6FF -> #1AB2FF.
+// Usage: const stop = mountWritingMatrix(element, { size: 49, grid: 5 });
+// On the dashboard greeting: size 49 draws a tilted matrix about 44 px tall, aligned to the bottom
+// of the subtitle, with a 16 px gap to the text.
+function mountWritingMatrix(host, opts = {}) {
+  const N = opts.grid || 5;
+  const size = opts.size || 49;
+  const speed = opts.speed || 1;
+  const pastel = opts.pastel == null ? 0 : opts.pastel; // 0 = logo colours (default), 0.5 = pastel, 1 = white
+  const stops = [[0, [255, 178, 88]], [0.4, [255, 214, 170]], [0.6, [150, 214, 255]], [1, [26, 178, 255]]]; // AI/Progress fill
+  const floor = 'rgba(152, 162, 179, 0.18)';                // unlit cells
+  const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
+  const rgb = (c, a = 1) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
+
+  const dpr = Math.max(1, window.devicePixelRatio || 1);
+  const cv = document.createElement('canvas');
+  cv.width = cv.height = Math.round(size * dpr);
+  // The page lies back and turns, so the caret travels into the distance.
+  host.style.perspective = `${Math.round(size * 2.5)}px`;
+  cv.style.cssText = `width:${size}px;height:${size}px;display:block;transform-origin:50% 50%;` +
+    `transform:rotateY(24deg) rotateX(26deg);`;
+  host.appendChild(cv);
+  const ctx = cv.getContext('2d');
+  ctx.scale(dpr, dpr);
+
+  const pitch = size / N, dotR = pitch * 0.3, floorR = pitch * 0.26;
+  const grad = t => {
+    for (let k = 1; k < stops.length; k++) if (t <= stops[k][0]) {
+      const [p0, c0] = stops[k - 1], [p1, c1] = stops[k];
+      return mix(c0, c1, (t - p0) / (p1 - p0));
+    }
+    return stops[stops.length - 1][1];
+  };
+  const cellColor = (r, c) => grad((r + c) / (2 * (N - 1))); // diagonal: starts orange, ends blue
+
+  // Build one "page": words of 1-4 letters, single-cell spaces, lines wrap at the edge.
+  function buildPage() {
+    const seq = []; // {i, delay}
+    let i = 0;
+    const total = N * N - Math.floor(Math.random() * 4); // stop a few cells short sometimes
+    while (i < total) {
+      const len = 1 + Math.floor(Math.random() * 4);
+      for (let k = 0; k < len && i < total; k++, i++) {
+        const lineStart = i % N === 0 && i > 0;
+        seq.push({ i, delay: (60 + Math.random() * 110) + (lineStart ? 220 : 0) });
+      }
+      if (i % N !== 0) i++; // space, unless the word ended at the line end
+      if (seq.length) seq[seq.length - 1].after = 90 + Math.random() * 90;
+    }
+    return seq;
+  }
+
+  const lit = new Map();   // cell -> time it lit up
+  const clearing = new Map(); // cell -> time it started fading
+  let seq = buildPage(), step = 0, caret = 0, phase = 'type', next = 0, pauseStart = 0;
+  let raf = 0, start = performance.now();
+  const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function tick(now) {
+    const t = now - start;
+    if (phase === 'type' && t >= next) {
+      if (step < seq.length) {
+        const s = seq[step++];
+        lit.set(s.i, t); caret = s.i + 1;
+        const nxt = seq[step];
+        if (nxt && nxt.i > caret) caret = nxt.i;
+        next = t + ((s.after || 0) + (nxt ? nxt.delay : 0)) / speed;
+      } else { phase = 'pause'; pauseStart = t; next = t + 1400 / speed; }
+    } else if (phase === 'pause' && t >= next) {
+      phase = 'clear';
+      for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
+        const i = r * N + c; if (lit.has(i)) clearing.set(i, t + r * 110 / speed);
+      }
+      next = t + (N * 110 + 300) / speed;
+    } else if (phase === 'clear' && t >= next) {
+      lit.clear(); clearing.clear(); seq = buildPage(); step = 0; caret = 0;
+      phase = 'type'; next = t + 350 / speed;
+    }
+    draw(t);
+    if (!reduce) raf = requestAnimationFrame(tick);
+  }
+
+  function draw(t) {
+    ctx.clearRect(0, 0, size, size);
+    for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
+      const i = r * N + c, cx = c * pitch + pitch / 2, cy = r * pitch + pitch / 2;
+      ctx.beginPath(); ctx.fillStyle = floor; ctx.arc(cx, cy, floorR, 0, Math.PI * 2); ctx.fill();
+      if (!lit.has(i)) continue;
+      const age = (t - lit.get(i)) / 280;                 // fresh cells land big and bright, then settle
+      const k = Math.min(1, Math.max(0, age));
+      const ease = 1 - Math.pow(1 - k, 3);
+      let alpha = 1, scale = 1.45 - 0.45 * ease;
+      if (clearing.has(i)) { const f = Math.min(1, Math.max(0, (t - clearing.get(i)) / 220)); alpha = 1 - f; scale *= 1 - 0.4 * f; }
+      if (alpha <= 0) continue;
+      const col = mix(cellColor(r, c), [255, 255, 255], pastel * ease);
+      ctx.beginPath(); ctx.fillStyle = rgb(col, alpha);
+      ctx.arc(cx, cy, dotR * scale, 0, Math.PI * 2); ctx.fill();
+    }
+    // caret
+    if (phase !== 'clear' && caret < N * N) {
+      const blinking = phase === 'pause';
+      const on = !blinking || Math.floor((t - pauseStart) / 450) % 2 === 0;
+      if (on) {
+        const r = Math.floor(caret / N), c = caret % N;
+        const col = mix(cellColor(r, c), [52, 64, 84], 0.35);
+        const w = pitch * 0.16, h = pitch * 0.72;
+        ctx.fillStyle = rgb(col, blinking ? 0.75 : 1);
+        const x = c * pitch + pitch / 2 - w / 2, y = r * pitch + pitch / 2 - h / 2;
+        ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x, y, w, h, w / 2) : ctx.rect(x, y, w, h); ctx.fill();
+      }
+    }
+  }
+
+  if (reduce) { seq.slice(0, Math.floor(seq.length / 2)).forEach(s => lit.set(s.i, -1000)); draw(0); }
+  else raf = requestAnimationFrame(tick);
+  return () => { cancelAnimationFrame(raf); cv.remove(); };
+}
+
+{
+  let speed = 1, stops = [];
+  const mountAll = () => {
+    stops.forEach(f => f()); stops = [];
+    stops.push(mountWritingMatrix(document.getElementById('small'), { size: 49, speed }));
+    stops.push(mountWritingMatrix(document.getElementById('large'), { size: 180, speed }));
+  };
+  mountAll();
+  const b1 = document.getElementById('s1'), b2 = document.getElementById('s05');
+  const set = v => { speed = v; b1.setAttribute('aria-pressed', v === 1); b2.setAttribute('aria-pressed', v !== 1); mountAll(); };
+  b1.addEventListener('click', () => set(1));
+  b2.addEventListener('click', () => set(0.55));
+  document.getElementById('replay').addEventListener('click', mountAll);
+  const pre = document.getElementById('src');
+  pre.textContent = mountWritingMatrix.toString();
+  const cp = document.getElementById('copy');
+  cp.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(pre.textContent); cp.textContent = 'Copied'; }
+    catch (e) { const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); cp.textContent = 'Selected'; }
+    setTimeout(() => cp.textContent = 'Copy', 1600);
+  });
+}
+</script>
+</body>
+</html>
