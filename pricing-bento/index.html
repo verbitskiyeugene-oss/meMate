@@ -173,10 +173,25 @@
 .mm-ent-text .mm-h{ color: #fff; }
 .mm-ent-text .mm-body16{ color: #B8BAC2; }
 .mm-btn{
+  position: relative; isolation: isolate;
   flex: none; display: inline-flex; align-items: center; justify-content: center;
   padding: 14px 28px; border-radius: 60px; background: #fff; color: var(--text-dark);
+  border: 0; cursor: pointer;
   font: 500 16px/1.4 var(--font-head-medium); text-decoration: none; white-space: nowrap;
 }
+/* hover: animated blue-to-orange ring, same behaviour as the site's tron buttons */
+@property --mm-btn-angle{ syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.mm-btn::before{
+  content: ""; position: absolute; inset: -3px; border-radius: inherit; padding: 3px;
+  background: conic-gradient(from var(--mm-btn-angle), #1AB2FF 0deg, #1AB2FF 90deg, #FFB258 180deg, #FFB258 270deg, #1AB2FF 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  opacity: 0; transition: opacity .25s ease; pointer-events: none; z-index: -1;
+}
+.mm-btn:hover::before, .mm-btn:focus-visible::before{ opacity: 1; animation: mm-btn-spin 3s linear infinite; }
+.mm-btn:focus-visible{ outline: none; }
+@keyframes mm-btn-spin{ to{ --mm-btn-angle: 360deg; } }
+@media (prefers-reduced-motion: reduce){ .mm-btn:hover::before, .mm-btn:focus-visible::before{ animation: none; } }
 
 /* ---------- tablet: base tile full width, add-ons in two columns ---------- */
 @container bento (max-width: 1023px){
