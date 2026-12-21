@@ -16,9 +16,10 @@
    ========================================================= */
 
 .mm-bento{
-  /* Sequel Sans only for headings ("Your foundation", card titles, Enterprise); everything else is Inter */
+  /* Sequel Sans only for headings; everything else is Inter.
+     sequel_sans = Sequel Sans Medium Disp on memate.com.au */
+  --font-disp-medium: sequel_sans, "Sequel Sans Medium Disp", "Sequel Sans", Inter, system-ui, sans-serif;
   --font-disp-semibold: sequel_sans_semi_bold_disp, "Sequel Sans Semi Bold Disp", "Sequel Sans", Inter, system-ui, sans-serif;
-  --font-head-semibold: sequel_sans_semi_bold_head, "Sequel Sans Semi Bold Head", "Sequel Sans", Inter, system-ui, sans-serif;
   --font-inter: Inter, system-ui, sans-serif;
 
   --text-dark: #29292B;
@@ -42,8 +43,10 @@
 .mm-bento *, .mm-bento *::before, .mm-bento *::after{ box-sizing: border-box; margin: 0; letter-spacing: 0; }
 
 .mm-bento__row{ display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 24px; }
-.mm-bento__col{ display: flex; flex-direction: column; gap: 24px; min-width: 0; }
-.mm-bento__pair{ display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 24px; flex: 1 1 auto; }
+.mm-bento__col{ display: grid; grid-auto-rows: 1fr; gap: 24px; min-width: 0; }  /* Work tile = same height as the square tiles below it */
+.mm-bento__pair{ display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 24px; }
+/* small add-on tiles are square in the design (282 x 280) */
+.mm-bento__pair > .mm-tile{ aspect-ratio: 282 / 280; min-height: 0; }
 
 /* ---------- tile ---------- */
 .mm-tile{
@@ -52,7 +55,7 @@
   overflow: hidden;
   transform: translateZ(0);      /* Safari: clip blurred children to the radius */
   min-width: 0;
-  min-height: 280px;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -67,7 +70,6 @@
 
 /* base tile: 2px gradient border, layered soft shadow */
 .mm-tile--base{
-  min-height: 584px;
   padding: 40px;
   border: 2px solid transparent;
   background:
@@ -148,8 +150,8 @@
 .mm-label-text--lg{ font-size: 18px; }
 .mm-overline     { font: 600 12px/1.4 var(--font-inter); letter-spacing: .04em; color: var(--text-grey); text-transform: uppercase; }
 
-.mm-h-base{ font: 600 40px/1.12 var(--font-disp-semibold); color: var(--text-dark); }
-.mm-h     { font: 600 22px/1.3 var(--font-head-semibold); color: var(--text-dark); }
+.mm-h-base{ font: 500 40px/1.12 var(--font-disp-medium); color: var(--text-dark); }
+.mm-h     { font: 500 22px/1.3 var(--font-disp-medium); color: var(--text-dark); }
 .mm-body17{ font: 400 17px/1.6 var(--font-inter); color: var(--text-grey); }
 .mm-body16{ font: 400 16px/1.5 var(--font-inter); color: var(--text-grey); }
 .mm-body14{ font: 400 14px/1.5 var(--font-inter); color: var(--text-grey); }
@@ -196,7 +198,8 @@
 /* ---------- tablet: base tile full width, add-ons in two columns ---------- */
 @container bento (max-width: 1023px){
   .mm-bento__row{ grid-template-columns: minmax(0,1fr); }
-  .mm-tile--base{ min-height: 480px; }
+  .mm-bento__col{ display: flex; flex-direction: column; }
+  .mm-tile--base{ min-height: 440px; }
 }
 
 /* ---------- mobile (< 640px container) ---------- */
@@ -204,6 +207,7 @@
   .mm-bento, .mm-bento__row, .mm-bento__col{ gap: 16px; }
   .mm-bento__pair{ grid-template-columns: minmax(0,1fr); gap: 16px; }
   .mm-tile{ min-height: 0; padding: 24px; border-radius: 20px; gap: 24px; }
+  .mm-bento__pair > .mm-tile{ aspect-ratio: auto; }
   .mm-tile--base{ min-height: 0; padding: 28px 24px; gap: 40px; }
   .mm-h-base{ font-size: 32px; }
   .mm-h{ font-size: 20px; }
