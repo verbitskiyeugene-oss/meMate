@@ -16,10 +16,9 @@
    ========================================================= */
 
 .mm-bento{
-  --font-disp-medium: sequel_sans, "Sequel Sans Medium Disp", "Sequel Sans", Inter, system-ui, sans-serif;
+  /* Sequel Sans only for headings ("Your foundation", card titles, Enterprise); everything else is Inter */
   --font-disp-semibold: sequel_sans_semi_bold_disp, "Sequel Sans Semi Bold Disp", "Sequel Sans", Inter, system-ui, sans-serif;
-  --font-head-medium: sequel_sans_medium_head, "Sequel Sans Medium Head", "Sequel Sans", Inter, system-ui, sans-serif;
-  --font-head-roman: sequel_sans_roman_head, "Sequel Sans Roman Head", "Sequel Sans", Inter, system-ui, sans-serif;
+  --font-head-semibold: sequel_sans_semi_bold_head, "Sequel Sans Semi Bold Head", "Sequel Sans", Inter, system-ui, sans-serif;
   --font-inter: Inter, system-ui, sans-serif;
 
   --text-dark: #29292B;
@@ -38,7 +37,7 @@
   gap: 24px;
   color: var(--text-dark);
   -webkit-font-smoothing: antialiased;
-  font-synthesis: none;   /* each Sequel Sans cut is its own family on the site, so never fake bold/italic */
+  font-synthesis: none;   /* each Sequel Sans cut is its own single-weight family on the site, so never fake bold */
 }
 .mm-bento *, .mm-bento *::before, .mm-bento *::after{ box-sizing: border-box; margin: 0; letter-spacing: 0; }
 
@@ -145,21 +144,21 @@
 .mm-plus--azure { background: #F1F5FD; color: #3A84DA; }
 .mm-plus--violet{ background: #F7F3FD; color: #906DDC; }
 
-.mm-label-text   { font: 500 16px/1.4 var(--font-head-medium); color: var(--text-dark); }
+.mm-label-text   { font: 500 16px/1.4 var(--font-inter); color: var(--text-dark); }
 .mm-label-text--lg{ font-size: 18px; }
 .mm-overline     { font: 600 12px/1.4 var(--font-inter); letter-spacing: .04em; color: var(--text-grey); text-transform: uppercase; }
 
-.mm-h-base{ font: 500 40px/1.12 var(--font-disp-medium); color: var(--text-dark); }
-.mm-h     { font: 500 22px/1.3 var(--font-disp-medium); color: var(--text-dark); }
-.mm-body17{ font: 400 17px/1.6 var(--font-head-roman); color: var(--text-grey); }
-.mm-body16{ font: 400 16px/1.5 var(--font-head-roman); color: var(--text-grey); }
-.mm-body14{ font: 400 14px/1.5 var(--font-head-roman); color: var(--text-grey); }
+.mm-h-base{ font: 600 40px/1.12 var(--font-disp-semibold); color: var(--text-dark); }
+.mm-h     { font: 600 22px/1.3 var(--font-head-semibold); color: var(--text-dark); }
+.mm-body17{ font: 400 17px/1.6 var(--font-inter); color: var(--text-grey); }
+.mm-body16{ font: 400 16px/1.5 var(--font-inter); color: var(--text-grey); }
+.mm-body14{ font: 400 14px/1.5 var(--font-inter); color: var(--text-grey); }
 
 .mm-price-block{ display: flex; flex-direction: column; gap: 6px; }
 .mm-price-block--tight{ gap: 4px; }
 .mm-price{ display: flex; align-items: baseline; gap: 4px; flex-wrap: wrap; }
 .mm-price strong{ font: 800 24px/1.2 var(--font-inter); color: var(--text-dark); }
-.mm-price span  { font: 400 14px/1.5 var(--font-head-roman); color: var(--text-grey); }
+.mm-price span  { font: 400 14px/1.5 var(--font-inter); color: var(--text-grey); }
 .mm-price--xl strong{ font-size: 56px; line-height: 1.1; }
 .mm-price--xl span  { font: 400 52px/1.1 var(--font-inter); color: var(--text-grey); }
 
@@ -178,7 +177,7 @@
   flex: none; display: inline-flex; align-items: center; justify-content: center;
   padding: 14px 28px; border-radius: 60px; background: #fff; color: var(--text-dark);
   border: 0; cursor: pointer;
-  font: 500 16px/1.4 var(--font-head-medium); text-decoration: none; white-space: nowrap;
+  font: 500 16px/1.4 var(--font-inter); text-decoration: none; white-space: nowrap;
 }
 /* hover: animated blue-to-orange ring, same behaviour as the site's tron buttons */
 @property --mm-btn-angle{ syntax: "<angle>"; inherits: false; initial-value: 0deg; }
