@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>meMate - Pricing bento grid (desktop + mobile)</title>
+<!-- Preview fallback only. On memate.com.au the Sequel Sans and Inter @font-face rules already exist. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   meMate pricing bento grid
+   Built 1:1 from the Figma component "Bento grid" (file memate - WEBSITE- Y26, Pricing Page).
+   Everything below .mm-bento is the block itself. The .demo-* rules only drive this preview page.
+   Font family names match the @font-face names already used on memate.com.au.
+   ========================================================= */
+
+.mm-bento{
+  --font-disp-medium: sequel_sans, "Sequel Sans Medium Disp", "Sequel Sans", Inter, system-ui, sans-serif;
+  --font-disp-semibold: sequel_sans_semi_bold_disp, "Sequel Sans Semi Bold Disp", "Sequel Sans", Inter, system-ui, sans-serif;
+  --font-head-medium: sequel_sans_medium_head, "Sequel Sans Medium Head", "Sequel Sans", Inter, system-ui, sans-serif;
+  --font-head-roman: sequel_sans_roman_head, "Sequel Sans Roman Head", "Sequel Sans", Inter, system-ui, sans-serif;
+  --font-inter: Inter, system-ui, sans-serif;
+
+  --text-dark: #29292B;
+  --text-grey: #757B8A;
+  --stroke: #EFF0F7;
+  --brand-blue: #1AB2FF;
+  --brand-orange: #FFB258;
+
+  container-type: inline-size;
+  container-name: bento;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  color: var(--text-dark);
+  -webkit-font-smoothing: antialiased;
+}
+.mm-bento *, .mm-bento *::before, .mm-bento *::after{ box-sizing: border-box; margin: 0; letter-spacing: 0; }
+
+.mm-bento__row{ display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 24px; }
+.mm-bento__col{ display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+.mm-bento__pair{ display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 24px; flex: 1 1 auto; }
+
+/* ---------- tile ---------- */
+.mm-tile{
+  position: relative;
+  isolation: isolate;            /* keeps the blurred glow inside the tile */
+  overflow: hidden;
+  transform: translateZ(0);      /* Safari: clip blurred children to the radius */
+  min-width: 0;
+  min-height: 280px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 28px;
+  background: #fff;
+  border: 1px solid var(--stroke);
+  border-radius: 24px;
+  box-shadow: 0 2px 52px rgba(20, 20, 43, 0.08);
+}
+.mm-tile > *{ position: relative; z-index: 1; }
+
+/* base tile: 2px gradient border, layered soft shadow */
+.mm-tile--base{
+  min-height: 584px;
+  padding: 40px;
+  border: 2px solid transparent;
+  background:
+    linear-gradient(#fff, #fff) padding-box,
+    linear-gradient(135deg, var(--brand-blue) 0%, var(--brand-orange) 100%) border-box;
+  box-shadow:
+    0 5px 10px rgba(0,0,0,.05),
+    0 19px 19px rgba(0,0,0,.04),
+    0 42px 25px rgba(0,0,0,.03),
+    0 74px 30px rgba(0,0,0,.01),
+    0 116px 33px rgba(0,0,0,0);
+}
+.mm-tile--dashed{
+  background: #FAFAFB;
+  border: 1.5px dashed #C7CCD6;
+  box-shadow: none;
+}
+.mm-tile--enterprise{
+  min-height: 0;
+  flex-direction: row;
+  align-items: center;
+  gap: 32px;
+  padding: 32px 40px;
+  background: #1D1D1F;
+  border: 0;
+  box-shadow: none;
+}
+
+/* ---------- glow (Figma: 300px ellipse, 10% fill, layer blur 170) ---------- */
+.mm-glow{
+  position: absolute !important;
+  z-index: 0 !important;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  filter: blur(85px);
+  pointer-events: none;
+}
+.mm-glow--blue   { background: rgba(30,178,220,.10); }
+.mm-glow--orange { background: rgba(255,178,89,.10); }
+.mm-glow--yellow { background: rgba(245,218,11,.10); }
+.mm-glow--coral  { background: rgba(255,127,120,.10); }
+.mm-glow--teal   { background: rgba(7,173,170,.10); }
+.mm-glow--azure  { background: rgba(58,132,218,.10); }
+.mm-glow--violet { background: rgba(81,97,255,.10); }
+.mm-glow--warm   { background: rgba(255,178,88,.30); width: 562px; }
+
+/* positions, anchored to the tile corner they sit in */
+.mm-tile--base .mm-glow--blue   { left: -86px;  top: -82px; }
+.mm-tile--base .mm-glow--orange { right: -49px; bottom: -72px; }
+.mm-glow--br-wide  { right: -45px; bottom: -149px; } /* wide tiles: meMate Work, Users */
+.mm-glow--br-small { right: -91px; bottom: -149px; } /* small tiles: Enquiries, Assets, Locations */
+.mm-tile--enterprise .mm-glow--warm { left: -31px; top: 64px; }
+
+/* ---------- content ---------- */
+.mm-content{ display: flex; flex-direction: column; gap: 16px; }
+.mm-text{ display: flex; flex-direction: column; gap: 12px; }
+
+.mm-label{ display: flex; align-items: center; gap: 8px; }
+.mm-label--base{ gap: 10px; }
+.mm-pill{
+  display: inline-flex; padding: 4px 10px; border-radius: 20px;
+  background: linear-gradient(90deg, var(--brand-blue) 0%, var(--brand-orange) 100%);
+  color: #fff; font: 600 12px/1.4 var(--font-inter); letter-spacing: .04em;
+}
+.mm-plus{
+  flex: none; width: 24px; height: 24px; border-radius: 12px;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.mm-plus svg{ width: 12px; height: 12px; display: block; }
+.mm-plus--orange{ background: #FFF7EE; color: #D59346; }
+.mm-plus--coral { background: #FFF2F1; color: #FE9D98; }
+.mm-plus--teal  { background: #EFF6F6; color: #8DC1C0; }
+.mm-plus--azure { background: #F1F5FD; color: #3A84DA; }
+.mm-plus--violet{ background: #F7F3FD; color: #906DDC; }
+
+.mm-label-text   { font: 500 16px/1.4 var(--font-head-medium); color: var(--text-dark); }
+.mm-label-text--lg{ font-size: 18px; }
+.mm-overline     { font: 600 12px/1.4 var(--font-inter); letter-spacing: .04em; color: var(--text-grey); text-transform: uppercase; }
+
+.mm-h-base{ font: 500 40px/1.12 var(--font-disp-medium); color: var(--text-dark); }
+.mm-h     { font: 500 22px/1.3 var(--font-disp-medium); color: var(--text-dark); }
+.mm-body17{ font: 400 17px/1.6 var(--font-head-roman); color: var(--text-grey); }
+.mm-body16{ font: 400 16px/1.5 var(--font-head-roman); color: var(--text-grey); }
+.mm-body14{ font: 400 14px/1.5 var(--font-head-roman); color: var(--text-grey); }
+
+.mm-price-block{ display: flex; flex-direction: column; gap: 6px; }
+.mm-price-block--tight{ gap: 4px; }
+.mm-price{ display: flex; align-items: baseline; gap: 4px; flex-wrap: wrap; }
+.mm-price strong{ font: 800 24px/1.2 var(--font-inter); color: var(--text-dark); }
+.mm-price span  { font: 400 14px/1.5 var(--font-head-roman); color: var(--text-grey); }
+.mm-price--xl strong{ font-size: 56px; line-height: 1.1; }
+.mm-price--xl span  { font: 400 52px/1.1 var(--font-inter); color: var(--text-grey); }
+
+.mm-split{ display: flex; gap: 20px; }
+.mm-split > div{ flex: 1 1 0; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.mm-split hr{ flex: none; width: 1px; border: 0; background: var(--stroke); align-self: stretch; }
+
+.mm-ent-left{ display: flex; align-items: center; gap: 40px; min-width: 0; }
+.mm-ent-title{ font: 600 28px/1.2 var(--font-disp-semibold); color: #fff; white-space: nowrap; }
+.mm-ent-line { width: 1px; align-self: stretch; min-height: 55px; background: rgba(255,255,255,.2); }
+.mm-ent-text { display: flex; flex-direction: column; gap: 2px; }
+.mm-ent-text .mm-h{ color: #fff; }
+.mm-ent-text .mm-body16{ color: #B8BAC2; }
+.mm-btn{
+  flex: none; display: inline-flex; align-items: center; justify-content: center;
+  padding: 14px 28px; border-radius: 60px; background: #fff; color: var(--text-dark);
+  font: 500 16px/1.4 var(--font-head-medium); text-decoration: none; white-space: nowrap;
+}
+
+/* ---------- tablet: base tile full width, add-ons in two columns ---------- */
+@container bento (max-width: 1023px){
+  .mm-bento__row{ grid-template-columns: minmax(0,1fr); }
+  .mm-tile--base{ min-height: 480px; }
+}
+
+/* ---------- mobile (< 640px container) ---------- */
+@container bento (max-width: 639px){
+  .mm-bento, .mm-bento__row, .mm-bento__col{ gap: 16px; }
+  .mm-bento__pair{ grid-template-columns: minmax(0,1fr); gap: 16px; }
+  .mm-tile{ min-height: 0; padding: 24px; border-radius: 20px; gap: 24px; }
+  .mm-tile--base{ min-height: 0; padding: 28px 24px; gap: 40px; }
+  .mm-h-base{ font-size: 32px; }
+  .mm-h{ font-size: 20px; }
+  .mm-body17{ font-size: 16px; }
+  .mm-price--xl strong{ font-size: 44px; }
+  .mm-price--xl span{ font-size: 40px; }
+  .mm-split{ flex-direction: column; gap: 16px; }
+  .mm-split hr{ width: auto; height: 1px; }
+  .mm-tile--enterprise{ flex-direction: column; align-items: stretch; gap: 24px; padding: 28px 24px; }
+  .mm-tile--enterprise .mm-glow--warm{ left: -160px; top: auto; bottom: -190px; }
+  .mm-ent-left{ flex-direction: column; align-items: flex-start; gap: 16px; }
+  .mm-ent-line{ width: 40px; min-height: 1px; height: 1px; align-self: flex-start; }
+  .mm-btn{ width: 100%; }
+}
+
+/* =========================== preview page only =========================== */
+body{ margin: 0; background: #fff; font-family: Inter, system-ui, sans-serif; }
+.demo-bar{
+  position: sticky; top: 0; z-index: 10; display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
+  padding: 12px 20px; background: rgba(255,255,255,.92); backdrop-filter: blur(8px); border-bottom: 1px solid #EFF0F7;
+  font-size: 14px; color: #757B8A;
+}
+.demo-bar button{
+  font: 500 14px/1 Inter, sans-serif; padding: 9px 14px; border-radius: 20px; cursor: pointer;
+  border: 1px solid #D9DCE3; background: #fff; color: #29292B;
+}
+.demo-bar button[aria-pressed="true"]{ background: #29292B; border-color: #29292B; color: #fff; }
+.demo-stage{ padding: 64px 20px 96px; display: flex; justify-content: center; }
+.demo-frame{ width: 100%; max-width: 1200px; transition: max-width .3s ease; }
+.demo-frame[data-mode="mobile"]{ max-width: 343px; }   /* 375 screen - 2 x 16 side padding */
+.demo-frame[data-mode="desktop"]{ max-width: 1200px; min-width: 1200px; }
+.demo-frame[data-mode="mobile"]{ outline: 1px dashed #D9DCE3; outline-offset: 16px; border-radius: 4px; }
+</style>
+</head>
+<body>
+
+<div class="demo-bar" role="toolbar" aria-label="Preview width">
+  <span>Preview:</span>
+  <button type="button" data-mode="auto" aria-pressed="true">Auto (window width)</button>
+  <button type="button" data-mode="desktop" aria-pressed="false">Desktop 1200</button>
+  <button type="button" data-mode="mobile" aria-pressed="false">Mobile 375</button>
+</div>
+
+<div class="demo-stage">
+<div class="demo-frame" data-mode="auto">
+
+<!-- ======================= BLOCK START ======================= -->
+<section class="mm-bento" aria-label="meMate pricing">
+
+  <div class="mm-bento__row">
+    <!-- Base -->
+    <article class="mm-tile mm-tile--base">
+      <span class="mm-glow mm-glow--blue" aria-hidden="true"></span>
+      <span class="mm-glow mm-glow--orange" aria-hidden="true"></span>
+      <div class="mm-content">
+        <div class="mm-label mm-label--base">
+          <span class="mm-pill">THE BASE</span>
+          <span class="mm-label-text mm-label-text--lg">meMate Business</span>
+        </div>
+        <h3 class="mm-h-base">Your foundation</h3>
+        <p class="mm-body17">Clients, suppliers, quotes, projects, invoicing, expenses, real-time profit, reports and team chat, all in one&nbsp;place.</p>
+      </div>
+      <div class="mm-price-block">
+        <div class="mm-price mm-price--xl"><strong>$99.85</strong><span>/mo</span></div>
+        <p class="mm-body16">Includes 2 desktop users</p>
+      </div>
+    </article>
+
+    <div class="mm-bento__col">
+      <!-- meMate Work -->
+      <article class="mm-tile">
+        <span class="mm-glow mm-glow--yellow mm-glow--br-wide" aria-hidden="true"></span>
+        <div class="mm-content">
+          <div class="mm-label"><span class="mm-plus mm-plus--orange"><svg viewBox="0 0 12 12" fill="none"><path d="M3 6h6M6 9V3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span><span class="mm-label-text">meMate Work</span></div>
+          <div class="mm-text">
+            <h4 class="mm-h">Add it when your team hits the road</h4>
+            <p class="mm-body16">Job scheduling, shifts, timesheets, and employee and contractor management.</p>
+          </div>
+        </div>
+        <div class="mm-price-block mm-price-block--tight">
+          <div class="mm-price"><strong>+$62.32</strong><span>/mo</span></div>
+          <p class="mm-body16">Includes 4 mobile users</p>
+        </div>
+      </article>
+
+      <div class="mm-bento__pair">
+        <!-- Enquiries -->
+        <article class="mm-tile">
+          <span class="mm-glow mm-glow--coral mm-glow--br-small" aria-hidden="true"></span>
+          <div class="mm-content">
+            <div class="mm-label"><span class="mm-plus mm-plus--coral"><svg viewBox="0 0 12 12" fill="none"><path d="M3 6h6M6 9V3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span><span class="mm-label-text">Enquiries</span></div>
+            <div class="mm-text">
+              <h4 class="mm-h">Never miss a lead</h4>
+              <p class="mm-body16">Every enquiry lands in one inbox and turns into a quote in a&nbsp;click.</p>
+            </div>
+          </div>
+          <div class="mm-price"><strong>+$20.63</strong><span>/mo</span></div>
+        </article>
+
+        <!-- Assets -->
+        <article class="mm-tile">
+          <span class="mm-glow mm-glow--teal mm-glow--br-small" aria-hidden="true"></span>
+          <div class="mm-content">
+            <div class="mm-label"><span class="mm-plus mm-plus--teal"><svg viewBox="0 0 12 12" fill="none"><path d="M3 6h6M6 9V3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span><span class="mm-label-text">Assets</span></div>
+            <div class="mm-text">
+              <h4 class="mm-h">Know where your gear is</h4>
+              <p class="mm-body16">Tools, vehicles and equipment, with service&nbsp;dates.</p>
+            </div>
+          </div>
+          <div class="mm-price"><strong>+$9.85</strong><span>/mo</span></div>
+        </article>
+      </div>
+    </div>
+  </div>
+
+  <div class="mm-bento__row">
+    <!-- Users -->
+    <article class="mm-tile">
+      <span class="mm-glow mm-glow--azure mm-glow--br-wide" aria-hidden="true"></span>
+      <div class="mm-content">
+        <div class="mm-label"><span class="mm-plus mm-plus--azure"><svg viewBox="0 0 12 12" fill="none"><path d="M3 6h6M6 9V3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span><span class="mm-label-text">Users</span></div>
+        <h4 class="mm-h">Desktop for the office, app for the field</h4>
+      </div>
+      <div class="mm-split">
+        <div>
+          <span class="mm-label-text">Desktop users</span>
+          <p class="mm-body14">For office staff</p>
+          <div class="mm-price"><strong>+$14.77</strong><span>per desktop user</span></div>
+        </div>
+        <hr>
+        <div>
+          <span class="mm-label-text">Mobile app users</span>
+          <p class="mm-body14">For crews and contractors</p>
+          <div class="mm-price"><strong>+$3.18</strong><span>per app user</span></div>
+        </div>
+      </div>
+    </article>
+
+    <div class="mm-bento__col">
+      <div class="mm-bento__pair">
+        <!-- Locations -->
+        <article class="mm-tile">
+          <span class="mm-glow mm-glow--violet mm-glow--br-small" aria-hidden="true"></span>
+          <div class="mm-content">
+            <div class="mm-label"><span class="mm-plus mm-plus--violet"><svg viewBox="0 0 12 12" fill="none"><path d="M3 6h6M6 9V3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span><span class="mm-label-text">Locations (Coming Soon)</span></div>
+            <div class="mm-text">
+              <h4 class="mm-h">Grow to more sites</h4>
+              <p class="mm-body16">Run every branch from one&nbsp;account.</p>
+            </div>
+          </div>
+          <div class="mm-price"><strong>+$45.85</strong><span>per location/mo</span></div>
+        </article>
+
+        <!-- Change anytime (no glow in the design) -->
+        <article class="mm-tile mm-tile--dashed">
+          <div class="mm-content">
+            <span class="mm-overline">Change anytime</span>
+            <div class="mm-text">
+              <h4 class="mm-h">Adjust any month</h4>
+              <p class="mm-body16">Switch add-ons on or off from your&nbsp;account.</p>
+            </div>
+          </div>
+          <span class="mm-label-text">No tiers, no lock-in.</span>
+        </article>
+      </div>
+    </div>
+  </div>
+
+  <!-- Enterprise -->
+  <article class="mm-tile mm-tile--enterprise">
+    <span class="mm-glow mm-glow--warm" aria-hidden="true"></span>
+    <div class="mm-ent-left">
+      <h3 class="mm-ent-title">Enterprise</h3>
+      <span class="mm-ent-line" aria-hidden="true"></span>
+      <div class="mm-ent-text">
+        <h4 class="mm-h">Need it custom?</h4>
+        <p class="mm-body16">Your own server, custom workflows, integrations.</p>
+      </div>
+    </div>
+    <a class="mm-btn" href="/contact-us">Talk to sales →</a>
+  </article>
+
+</section>
+<!-- ======================= BLOCK END ======================= -->
+
+</div>
+</div>
+
+<script>
+// preview only: switch the frame width
+document.querySelectorAll('.demo-bar button').forEach(function(b){
+  b.addEventListener('click', function(){
+    document.querySelectorAll('.demo-bar button').forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+    document.querySelector('.demo-frame').setAttribute('data-mode', b.dataset.mode);
+  });
+});
+</script>
+</body>
+</html>
