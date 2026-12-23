@@ -171,7 +171,7 @@ a.kpi .sum{font-size:30px;line-height:34px;padding-bottom:8px;margin:0}
   .greeting{height:auto;align-items:center;margin-bottom:20px}
   .greeting>div:last-child{width:min-content}
   .greeting h1{white-space:nowrap}
-  .greeting p{line-height:20px}
+  .greeting p{line-height:20px;text-wrap:balance}
 
   .tasks{height:auto;padding:19px 0 0;scroll-margin-top:68px}
   .tasks-head{height:auto;flex-wrap:wrap;gap:8px;padding:0 15px}
