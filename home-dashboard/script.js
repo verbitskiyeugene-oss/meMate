@@ -2,7 +2,7 @@
 const TEXT = 'Start your first project and begin tracking progress.';
 const LB = ['Lifestyle brokers', 'company'], JD = ['John Doe', 'person'];
 const TASKS = [
-  ['overdue', 'call', 'Call the client', TEXT, LB, 'Feb 24, Tue'],
+  ['overdue', 'call', 'Call the client', TEXT, LB, 'Jan 26, Mon'],
   ['today', 'timer', 'Clothing store website', TEXT, JD, 'Jan 28, Wed'],
   ['upcoming', 'team', 'Team sync at 3 PM', TEXT, JD, 'Jan 28, Wed'],
   ['upcoming', 'sms', 'Set Up Your Company Profile', TEXT, LB, 'Jan 28, Wed'],

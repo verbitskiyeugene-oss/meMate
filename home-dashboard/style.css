@@ -59,9 +59,10 @@ h1{font-size:20px;line-height:28px;font-weight:600}
 .badge.today{background:#dbfae6;color:var(--green)}
 .badge.upcoming{background:#f2f4f7;color:var(--mute)}
 .badge.overdue{background:#fee4e2;color:#fa5e51}
-.new-task{margin:0 -9px 0 auto;height:32px;padding:0 8px;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--link);border:1px solid transparent;border-radius:6px;transition:color var(--t),background var(--t),border-color var(--t),box-shadow var(--t)}
-.new-task i{width:24px;height:24px;border-radius:50%;background:var(--plus);display:grid;place-items:center}
-.new-task:hover{color:var(--link-dark);background:#fff;border-color:var(--plus-line);box-shadow:0 0 0 3px rgba(235,248,255,.8)}
+.new-task{margin:0 -8px 0 auto;height:32px;padding:0 8px;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--link);border-radius:6px;transition:color var(--t)}
+.new-task i{transition:background var(--t),color var(--t);width:24px;height:24px;border-radius:50%;background:var(--plus);display:grid;place-items:center}
+.new-task:hover{color:var(--link-dark)}
+.new-task:hover i,.new-task:focus-visible i,.new-task:active i{background:var(--link);color:#fff}
 
 /* The list runs to the tile edges, so row shadows are not cut and the scrollbar gets its own gutter */
 .tasks-box{position:relative;margin:4px -31px 0}
