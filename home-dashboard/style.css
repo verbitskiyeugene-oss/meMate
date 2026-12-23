@@ -246,3 +246,18 @@ a.kpi .sum{font-size:30px;line-height:34px;padding-bottom:8px;margin:0}
   .kpi h3{font-size:14px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}a.kpi:hover{transform:none}}
+
+/* Review switch, see preview.js. Hidden on real phones */
+.preview-bar{height:48px;display:flex;align-items:center;justify-content:center;background:var(--ink-strong)}
+.preview-bar div{display:flex;padding:3px;border-radius:99px;background:rgba(255,255,255,.12)}
+.preview-bar button{height:30px;padding:0 16px;border-radius:99px;font-size:13px;font-weight:500;color:#d0d5dd;transition:color var(--t),background var(--t)}
+.preview-bar button:hover{color:#fff}
+.preview-bar button[aria-pressed=true]{background:#fff;color:var(--ink-strong)}
+.preview-stage{height:calc(100dvh - 48px);display:grid;place-items:center;background:#eaecf0}
+.preview-stage[hidden]{display:none}
+.preview-stage iframe{box-sizing:content-box;width:390px;height:min(844px,calc(100dvh - 104px));border:8px solid var(--ink-strong);border-radius:44px;background:var(--page);box-shadow:0 24px 60px rgba(16,24,40,.18)}
+.preview-mobile{overflow:hidden}
+.preview-mobile body>:not(.preview-bar,.preview-stage){display:none}
+.framed{scrollbar-width:none}
+.framed::-webkit-scrollbar{display:none}
+@media(max-width:760px){.preview-bar{display:none}}
