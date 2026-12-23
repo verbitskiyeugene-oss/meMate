@@ -15,7 +15,7 @@
     if (mobile && !stage.firstChild) {
       const f = document.createElement('iframe');
       f.title = 'Mobile version';
-      f.src = location.pathname;
+      f.src = location.pathname + '?t=' + Date.now(); // always the latest version, not a cached one
       stage.append(f);
     }
     stage.hidden = !mobile;
